@@ -1,0 +1,15 @@
+groups:
+- name: nextjs-alerts
+  rules:
+
+  - alert: NextJsDown
+    expr: up{job="nextjs-app"} == 0
+    for: 1m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Next.js app is down"
+
+  - alert: HighCPU
+    expr: process_cpu_user_seconds_total > 80
+    for: 1m
